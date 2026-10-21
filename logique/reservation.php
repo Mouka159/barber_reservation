@@ -12,6 +12,14 @@ if (isset($_POST['submit'])) {
     $photo_style = '';
     $uploadedFilePath = null;
 
+    $id_reservation = $pdo->lastInsertId();
+    require_once '../logique/codeqr.php';
+
+    sendConfirmationEmail($email, $nom, $fileQR, $photo_style);
+
+
+
+   //insertion de l image (nom) et l image dans un dossier
     if (isset($_FILES['photo_style']) && $_FILES['photo_style']['error'] !== UPLOAD_ERR_NO_FILE) {
         $upload = $_FILES['photo_style'];
         if ($upload['error'] !== UPLOAD_ERR_OK) {
@@ -46,7 +54,8 @@ if (isset($_POST['submit'])) {
     $sql = "INSERT INTO reservation
             (nom_user, nom_service, email_user, telephone, nom_employe, date_rdv, heure_rdv, photo_style)
             VALUES (:nom_user, :nom_service, :email_user, :telephone, :nom_employe, :date_reservation, :heure_reservation, :photo_style)";
-            $id_reservation = $pdo->lastInsertId();
+
+          
 
     try {
         $stmt = $pdo->prepare($sql);
@@ -67,6 +76,6 @@ if (isset($_POST['submit'])) {
         throw $e;
     }
 
-    header("Location: ../page/acceuil.php");
-    exit();
+   // header("Location: ../page/acceuil.php");
+   // exit();
 }

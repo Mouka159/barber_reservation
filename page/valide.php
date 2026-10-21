@@ -59,7 +59,7 @@ $date_reservation = $confirmation['date_reservation'];
           <h1>Bonjour <?= htmlspecialchars($nom_user, ENT_QUOTES, 'UTF-8'); ?></h1>
           <p>Merci d’avoir réservé chez nous. Votre demande a bien été enregistrée.</p>
           <p>Votre réservation du <?= htmlspecialchars($date_reservation, ENT_QUOTES, 'UTF-8'); ?> à <?= htmlspecialchars($heure_reservation, ENT_QUOTES, 'UTF-8'); ?> est confirmée.</p>
-         <p>📧 Veuillez vérifier votre email : vous y trouverez les détails de la réservation ainsi que votre ticket.</p>
+         <p>Veuillez vérifier votre email : vous y trouverez les détails de la réservation ainsi que votre ticket.</p>
          <a href="acceuil.php" class="btn">Retour à l’accueil</a>
   </div>
   </div>

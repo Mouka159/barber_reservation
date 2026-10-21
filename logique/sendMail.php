@@ -13,10 +13,13 @@ use PHPMailer\PHPMailer\Exception;
 //creer l instance phpmailer 
 $mail = new PHPMailer(true);
 
-try {
-    // Récupération des données de réservation
-    $nom_user = $_POST['nom_user'] ?? '';
-    $email_user = $_POST['email_user'] ?? '';
+ if(isset($_POST[''])){
+    $email=$_POST['email_user']?? null;
+ }
+
+function sendConfirmationEmail($email_user,$nom_user, $fileQR, $photo_style) {
+    global $mail;
+   try { 
     // Paramètres SMTP
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
@@ -34,11 +37,13 @@ try {
     $mail->isHTML(true);
     $mail->Subject = 'Confirmation de réservation - Barber & Coiffeuse';
     $mail->Body    = "
-        <h2>Bonjour $nom_user,</h2><br>
+        <h2>Bonjour ($nom_user),</h2><br>
          <p>Votre réservation a été confirmée.</p><br>
          <p>Présentez le QR Code ci-dessous lors de votre arrivée au salon.</p><br>
          <p>Voici le QR Code ici :</p><br>
-         <p>cid:qrcode</p>
+         <p>
+           cid:qrcode
+         </p>
         <p>Merci de votre confiance.</p>
 ";
 
@@ -48,8 +53,9 @@ try {
 
     // Envoi
     $mail->send();
-    echo "Email envoyé avec succès.";
+    return true;
 } catch (Exception $e) {
-    echo "Erreur lors de l'envoi : {$mail->ErrorInfo}";
+    return false;
+}
 }
 ?>
