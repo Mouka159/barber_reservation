@@ -1,0 +1,304 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.btn-retour{
+    background:#e63946;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card i{
+    font-size:35px;
+    color:#e63946;
+    margin-bottom:10px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+/* FILTRE */
+
+.top-tools{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.top-tools input,
+.top-tools select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.top-tools input[type=text]{
+    flex:1;
+}
+
+/* TABLE */
+
+.table-container{
+    background:#fff;
+    border-radius:15px;
+    overflow-x:auto;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#121212;
+    color:#fff;
+}
+
+th,
+td{
+    padding:15px;
+    text-align:left;
+}
+
+tbody tr{
+    border-bottom:1px solid #eee;
+}
+
+tbody tr:hover{
+    background:#fafafa;
+}
+
+/* BADGES */
+
+.badge{
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:13px;
+    color:#fff;
+}
+
+.success{
+    background:#28a745;
+}
+
+.waiting{
+    background:#f39c12;
+}
+
+.cancel{
+    background:#e74c3c;
+}
+
+/* ACTIONS */
+
+.action{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:38px;
+    height:38px;
+    text-decoration:none;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    margin-right:5px;
+    cursor:pointer;
+}
+
+.view{
+    background:#3498db;
+}
+
+.edit{
+    background:#f39c12;
+}
+
+.delete{
+    background:#e74c3c;
+}
+
+.validate{
+    background:#28a745;
+}
+
+/* SVG */
+
+.chart-card{
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    margin-top:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.chart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.chart-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+.chart{
+    width:100%;
+    height:auto;
+    min-width:700px;
+}
+
+.grid{
+    stroke:#e7e7e7;
+    stroke-width:1;
+}
+
+svg text{
+    font-size:13px;
+    fill:#666;
+}
+
+/* TABLETTE */
+
+@media(max-width:768px){
+
+    body{
+        padding:20px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .top-tools{
+        flex-direction:column;
+    }
+
+    .top-tools input,
+    .top-tools select{
+        width:100%;
+    }
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .btn-retour{
+        width:100%;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:15px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td{
+        display:block;
+        width:100%;
+    }
+
+    thead{
+        display:none;
+    }
+
+    tbody tr{
+        background:#fff;
+        margin-bottom:15px;
+        padding:15px;
+        border-radius:15px;
+        box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+
+    tbody td{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        padding:10px 0;
+        border-bottom:1px solid #eee;
+        text-align:right;
+    }
+
+    tbody td:last-child{
+        border-bottom:none;
+    }
+
+    tbody td::before{
+        content:attr(data-label);
+        font-weight:600;
+        color:#121212;
+        text-align:left;
+    }
+
+    .action{
+        width:35px;
+        height:35px;
+        margin-left:4px;
+        margin-right:0;
+    }
+
+    .chart{
+        min-width:650px;
+    }
+}
