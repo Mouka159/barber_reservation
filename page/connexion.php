@@ -12,14 +12,19 @@
     <section>
         <div class="container">
             <h1>Connexion</h1>
+            <?php if (isset($_GET['error'])): ?>
+                <p role="alert">
+                    <?= $_GET['error'] === 'wrong_password' ? 'Mot de passe incorrect.' : 'Utilisateur non trouvé.' ?>
+                </p>
+            <?php endif; ?>
             <form action="../logique/connexion.php" method="POST">
                 <div class="form-group">
-                    <label for="username">Nom d'utilisateur</label>
-                    <input type="text" id="username" name="username" placeholder="moukaila" required>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email_user" placeholder="moukaila@gmail.com" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Mot de passe</label>
-                    <input type="password" id="password" name="password" placeholder="********" required>
+                    <input type="password" id="password" name="mdp" placeholder="********" required>
                 </div>
                 <div class="inscri">
                 <button type="submit"><i class="fas fa-sign-in-alt"></i> Se connecter</button>

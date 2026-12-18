@@ -55,6 +55,9 @@
             <main class="form-card">
                 <div class="form-section-title">Formulaire de Réservation</div>
                 <div class="form-section-sub">Remplissez les champs ci-dessous pour enregistrer la réservation et générer votre ticket PDF.</div>
+                <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid'): ?>
+                    <p role="alert">Veuillez vérifier les informations du formulaire.</p>
+                <?php endif; ?>
                 <form id="reservationForm" method="POST" action="../logique/reservation.php" enctype="multipart/form-data">
                     
                     <!-- Utilisateur (id_utilisateur) -->
@@ -147,7 +150,7 @@
                     </button>
                 </form>
             </main>
-            <!-- Sidebar Reçu / Pass PDF -->
+            <!-- Sidebar Reçu / Pass PDF >
             <aside class="ticket-pass-card">
                 <div class="ticket-header">
                     <span>Pass Réservation</span>
@@ -184,7 +187,7 @@
                 <div style="font-size: 0.85rem; font-weight: 900;  color: var(--text-muted);  margin-top: 4px;">Photo du Style Référence:</div>
                 <div class="ticket-photo-thumb">
                     <img id="disp_photo_style" src="assets/barber_lookbook_gallery_1788785679953.jpg" style="" alt="Aperçu photo style">
-                </div>
+                </div!-->
                 
                 <!--code qr-->
                 </div>

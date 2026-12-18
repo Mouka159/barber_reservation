@@ -3,8 +3,8 @@ require_once dirname(__DIR__) . '/admis/db.php';
 require_once __DIR__ . '/../lib/qrlib.php';
 
 // url du ticket
-$id_reservation = 123;
-$data = 'https://localhost/barber-shop/ticket.php?id=' . $id_reservation;
+$id_reservation = $id_reservation ?? 123;
+$data = 'http://localhost/barber_shop/page/ticket.php?id=' . $id_reservation;
 
 // Génère le SVG sans dépendre de l'extension GD.
 $modules = QRcode::text($data, false, QR_ECLEVEL_L);

@@ -4,7 +4,11 @@ require_once("../admis/db.php");
 $id = $_GET['id_reservation'] ?? null;
 
 if ($id) {
-    $sql = "SELECT * FROM reservation WHERE id_reservation = ?";
+    $sql = "SELECT r.*, s.nom_service, e.nom_employe
+            FROM reservation r
+            JOIN services s ON s.id_service = r.id_service
+            JOIN employes e ON e.id_employe = r.id_employe
+            WHERE r.id_reservation = ?";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);

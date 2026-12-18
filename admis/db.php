@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$dbname = "barber";
+$dbname = "shop_barber";
 $user = "root";
 $pass = "";
 try {

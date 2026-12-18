@@ -1,5 +1,8 @@
 <?php
 require_once("../admis/db.php");
+session_start();
+
+$user_id = $_SESSION['user_id'] ?? null;
 
 if (isset($_POST['submit'])) {
     $nom = trim($_POST['nom_user'] ?? '');
@@ -12,14 +15,13 @@ if (isset($_POST['submit'])) {
     $photo_style = '';
     $uploadedFilePath = null;
 
-    $id_reservation = $pdo->lastInsertId();
-    require_once '../logique/codeqr.php';
+    if ($nom === '' || $nom_service === '' || $email === '' || $tel === '' ||
+        $nom_employe === '' || $date_reservation === '' || $heure_reservation === '') {
+        header("Location: ../page/reservation.php?error=invalid");
+        exit();
+    }
 
-    sendConfirmationEmail($email, $nom, $fileQR, $photo_style);
-
-
-
-   //insertion de l image (nom) et l image dans un dossier
+    //insertion de l image (nom) et l image dans un dossier
     if (isset($_FILES['photo_style']) && $_FILES['photo_style']['error'] !== UPLOAD_ERR_NO_FILE) {
         $upload = $_FILES['photo_style'];
         if ($upload['error'] !== UPLOAD_ERR_OK) {
@@ -51,24 +53,47 @@ if (isset($_POST['submit'])) {
         }
     }
 
-    $sql = "INSERT INTO reservation
-            (nom_user, nom_service, email_user, telephone, nom_employe, date_rdv, heure_rdv, photo_style)
-            VALUES (:nom_user, :nom_service, :email_user, :telephone, :nom_employe, :date_reservation, :heure_reservation, :photo_style)";
-
-          
-
     try {
+        $serviceStmt = $pdo->prepare("SELECT id_service FROM services WHERE nom_service = ? AND actif = 1");
+        $serviceStmt->execute([$nom_service]);
+        $service = $serviceStmt->fetch(PDO::FETCH_ASSOC);
+
+        $employeeStmt = $pdo->prepare("SELECT id_employe FROM employes WHERE nom_employe = ? AND actif = 1");
+        $employeeStmt->execute([$nom_employe]);
+        $employee = $employeeStmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$service || !$employee) {
+            if ($uploadedFilePath !== null && is_file($uploadedFilePath)) {
+                unlink($uploadedFilePath);
+            }
+            header("Location: ../page/reservation.php?error=invalid");
+            exit();
+        }
+
+        $sql = "INSERT INTO reservation
+                (id_utilisateur, id_service, id_employe, nom_user, email_user, telephone,
+                 date_rdv, heure_rdv, photo_style)
+                VALUES
+                (:id_utilisateur, :id_service, :id_employe, :nom_user, :email_user, :telephone,
+                 :date_reservation, :heure_reservation, :photo_style)";
+
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
+            ':id_utilisateur' => $user_id,
+            ':id_service' => (int) $service['id_service'],
+            ':id_employe' => (int) $employee['id_employe'],
             ':nom_user' => $nom,
-            ':nom_service' => $nom_service,
             ':email_user' => $email,
             ':telephone' => $tel,
-            ':nom_employe' => $nom_employe,
             ':date_reservation' => $date_reservation,
             ':heure_reservation' => $heure_reservation,
             ':photo_style' => $photo_style,
         ]);
+
+        $id_reservation = (int) $pdo->lastInsertId();
+        require_once '../logique/codeqr.php';
+        header("Location: ../page/ticket.php?id=" . $id_reservation);
+        exit();
     } catch (PDOException $e) {
         if ($uploadedFilePath !== null && is_file($uploadedFilePath)) {
             unlink($uploadedFilePath);

@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="../css/codeqr.css">
 </head>
 <body>
-    <div class="codeqr"  action="../logique/codeqr.php" method="post">
-        <img src="../img/qrcode_<?= date('Ymd') ?>.svg" alt="QR Code">
+    <div class="codeqr">
+        <img src="../qrcode/qrcode_<?= date('Ymd') ?>.svg" alt="QR Code">
     </div>
      
      

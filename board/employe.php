@@ -68,7 +68,12 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
             <img src="https://i.pravatar.cc/200?img=1">
 
-            <h3>steven</h3>
+            <h3>
+                <?php
+                 $stmt = $pdo ->query(SELECT )
+                
+                ?>
+            </h3>
 
             <span class="role">
                 Barbier Senior

@@ -12,14 +12,17 @@
     <section>
         <div class="container">
             <h1>Inscription</h1>
+            <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid'): ?>
+                <p role="alert">Veuillez renseigner correctement tous les champs.</p>
+            <?php endif; ?>
             <form action="../logique/inscription.php" method="post">
                 <div class="form-group">
                     <label for="username">Nom d'utilisateur</label>
-                    <input type="text" id="username" name="username" placeholder="moukaila" required>
+                    <input type="text" id="username" name="nom_user" placeholder="moukaila" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="moukaila@gmail.com" required>
+                    <input type="email" id="email" name="email_user" placeholder="moukaila@gmail.com" required>
                 </div>
                 <div class="form-group">
                     <label for="telephone">Téléphone</label>

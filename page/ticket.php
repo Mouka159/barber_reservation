@@ -7,7 +7,11 @@ $id = filter_var($id, FILTER_VALIDATE_INT);
 
 $reservation = false;
 if ($id) {
-    $sql = "SELECT * FROM reservation WHERE id_reservation = ?";
+    $sql = "SELECT r.*, s.nom_service, e.nom_employe
+            FROM reservation r
+            JOIN services s ON s.id_service = r.id_service
+            JOIN employes e ON e.id_employe = r.id_employe
+            WHERE r.id_reservation = ?";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$id]);
     $reservation = $stmt->fetch(PDO::FETCH_ASSOC);
