@@ -1,91 +1,199 @@
-section {
-  background: #f9f9f9;
-  padding: 40px 20px;
-  font-family: 'Segoe UI', sans-serif;
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #171717, #33302a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.inscription-section {
+    width: 100%;
+    max-width: 470px;
 }
 
 .container {
-  max-width: 400px;
-  margin: auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    background: #fff;
+    padding: 38px 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #333;
+/* Logo */
+
+.logo {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #b49a50;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
+
+.logo i {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.logo strong {
+    color: #222;
+}
+
+/* En-tête */
+
+.form-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-header h1 {
+    color: #222;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.form-header p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Formulaire */
 
 .form-group {
-  margin-bottom: 15px;
+    margin-bottom: 19px;
 }
 
-label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-  color: #555;
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 1rem;
+.input-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 13px;
+    background: #fafafa;
+    transition: 0.3s ease;
 }
 
-button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  color: #fff;
-  font-weight: bold;
+.input-box:focus-within {
+    border-color: #b49a50;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(180, 154, 80, 0.12);
 }
 
-button i {
-  margin-right: 8px;
+.input-box i {
+    color: #a18a4b;
+    font-size: 15px;
+    width: 22px;
 }
 
-
-
-
-/* Bouton classique */
-button.signup {
-  background: #25F4EE; /* turquoise TikTok */
+.input-box input {
+    width: 100%;
+    padding: 13px 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
 }
 
-button.signup:hover {
-  background: #FE2C55; /* rose TikTok */
+.input-box input::placeholder {
+    color: #aaa;
 }
 
-.inscri button {
-  text-align: center;
-  width: 100%;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #b3a452, #c5d2c5);
-  color:black;
-  cursor: pointer;
+/* Bouton */
+
+.signup {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #a88c43, #d1b66d);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
-.inscri button:hover {
- background: linear-gradient(-90deg, #111111, #b3a452) ; 
-  transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
-  cursor: pointer;
+
+.signup i {
+    margin-left: 8px;
 }
-.inscri span {
-  display: block;
-  margin-top: 15px;
-  color: #555;
-  text-align: center;
+
+.signup:hover {
+    background: linear-gradient(135deg, #80672e, #b49a50);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(180, 154, 80, 0.3);
 }
+
+/* Lien de connexion */
+
+.inscri {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 14px;
+    color: #777;
+}
+
+.inscri a {
+    color: #a18a4b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.inscri a:hover {
+    color: #222;
+    text-decoration: underline;
+}
+
+/* Message d'erreur */
+
+.error-message {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+/* Pied de page */
+
+.footer-text {
+    text-align: center;
+    margin-top: 28px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 20px;
+    }
+
+    .form-header h1 {
+        font-size: 23px;
+    }
+}
+```

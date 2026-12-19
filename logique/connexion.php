@@ -14,10 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user) {
         // Vérification du mot de passe haché
-        if (password_verify($password, $user['mot_de_passe'])) {
+        if (password_verify($password, $user['mdp'])) {
              // Création de la session
-            $_SESSION['user_id'] = $user['id_utilisateur'];
-            $_SESSION['user_name'] = $user['nom_user'];
+            $_SESSION['id_user'] = $user['id_user'];
+            $_SESSION['nom_user'] = $user['nom_user'];
             header('Location: ../page/acceuil.php');
             exit();
         } else {

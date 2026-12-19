@@ -1,45 +1,93 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>inscription-barber & coiffeuse</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <title>Inscription | Barber & Coiffeuse</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/inscription.css">
 </head>
 <body>
-    <section>
-        <div class="container">
-            <h1>Inscription</h1>
-            <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid'): ?>
-                <p role="alert">Veuillez renseigner correctement tous les champs.</p>
-            <?php endif; ?>
-            <form action="../logique/inscription.php" method="post">
-                <div class="form-group">
-                    <label for="username">Nom d'utilisateur</label>
-                    <input type="text" id="username" name="nom_user" placeholder="moukaila" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email_user" placeholder="moukaila@gmail.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="telephone">Téléphone</label>
-                    <input type="tel" id="telephone" name="telephone" placeholder="71769907" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Mot de passe</label>
-                    <input type="password" id="password" name="mdp" placeholder="********" required>
-                </div>
-                <button type="submit" name="envoyer"> <i class="fas fa-user-plus"></i> S'inscrire</button>
-            </form>
-            <div class="inscri">
-                <span>vous avez deja un compte? <a href="connexion.php">connectez-vous</a></span>
-             </div>
+
+<section class="inscription-section">
+    <div class="container">
+
+        <div class="logo">
+            <i class="fa-solid fa-scissors"></i>
+            <span>BARBER <strong>& COIFFEUSE</strong></span>
         </div>
-       
-    </section>
+
+        <div class="form-header">
+            <h1>Créer un compte</h1>
+            <p>Rejoignez notre univers beauté et prenez rendez-vous facilement.</p>
+        </div>
+
+        <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid'): ?>
+            <p class="error-message" role="alert">
+                Veuillez renseigner correctement tous les champs.
+            </p>
+        <?php endif; ?>
+
+        <form action="../logique/inscription.php" method="post">
+
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="username" name="nom_user"
+                           placeholder="Votre nom" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" name="email_user"
+                           placeholder="exemple@gmail.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="telephone" name="telephone"
+                           placeholder="Votre numéro de téléphone" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="mdp"
+                           placeholder="Choisissez un mot de passe" required>
+                </div>
+            </div>
+
+            <button type="submit" name="envoyer" class="signup">
+                Créer mon compte
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="inscri">
+            <p>Vous avez déjà un compte ?
+                <a href="connexion.php">Connectez-vous</a>
+            </p>
+        </div>
+
+        <div class="footer-text">
+            © 2026 Barber & Coiffeuse — Tous droits réservés.
+        </div>
+
+    </div>
+</section>
 
 </body>
 </html>
+```

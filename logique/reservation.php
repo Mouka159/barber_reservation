@@ -2,7 +2,11 @@
 require_once("../admis/db.php");
 session_start();
 
-$user_id = $_SESSION['user_id'] ?? null;
+if ($user_id === null) {
+    header("Location: ../page/connexion.php?error=connexion");
+    exit();
+}
+//$user_id = $_SESSION['id_user'] ?? null;
 
 if (isset($_POST['submit'])) {
     $nom = trim($_POST['nom_user'] ?? '');
@@ -54,11 +58,11 @@ if (isset($_POST['submit'])) {
     }
 
     try {
-        $serviceStmt = $pdo->prepare("SELECT id_service FROM services WHERE nom_service = ? AND actif = 1");
+        $serviceStmt = $pdo->prepare("SELECT id_service FROM services WHERE nom_service = ?" );
         $serviceStmt->execute([$nom_service]);
         $service = $serviceStmt->fetch(PDO::FETCH_ASSOC);
 
-        $employeeStmt = $pdo->prepare("SELECT id_employe FROM employes WHERE nom_employe = ? AND actif = 1");
+        $employeeStmt = $pdo->prepare("SELECT id_employe FROM employes WHERE nom_employe = ?");
         $employeeStmt->execute([$nom_employe]);
         $employee = $employeeStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -71,17 +75,17 @@ if (isset($_POST['submit'])) {
         }
 
         $sql = "INSERT INTO reservation
-                (id_utilisateur, id_service, id_employe, nom_user, email_user, telephone,
+                (id_user, nom_service, nom_employe,nom_user, email_user, telephone,
                  date_rdv, heure_rdv, photo_style)
                 VALUES
-                (:id_utilisateur, :id_service, :id_employe, :nom_user, :email_user, :telephone,
+                (:id_user, :nom_service, :nom_employe, :nom_user, :email_user, :telephone,
                  :date_reservation, :heure_reservation, :photo_style)";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-            ':id_utilisateur' => $user_id,
-            ':id_service' => (int) $service['id_service'],
-            ':id_employe' => (int) $employee['id_employe'],
+            ':id_user' => $user_id,
+            ':nom_service' => $nom_service,
+            ':nom_employe' => $nom_employe,
             ':nom_user' => $nom,
             ':email_user' => $email,
             ':telephone' => $tel,
@@ -91,6 +95,7 @@ if (isset($_POST['submit'])) {
         ]);
 
         $id_reservation = (int) $pdo->lastInsertId();
+
         require_once '../logique/codeqr.php';
         header("Location: ../page/ticket.php?id=" . $id_reservation);
         exit();
