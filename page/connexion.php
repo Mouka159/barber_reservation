@@ -1,3 +1,7 @@
+<?php
+require_once "../include/auth_security.php";
+startAuthSession();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,17 +18,23 @@
             <h1>Connexion</h1>
             <?php if (isset($_GET['error'])): ?>
                 <p role="alert">
-                    <?= $_GET['error'] === 'wrong_password' ? 'Mot de passe incorrect.' : 'Utilisateur non trouvé.' ?>
+                    <?= $_GET['error'] === 'csrf'
+                        ? 'La session du formulaire a expiré. Veuillez réessayer.'
+                        : 'Identifiants incorrects.' ?>
                 </p>
             <?php endif; ?>
+            <?php if (isset($_GET['registered']) && $_GET['registered'] === '1'): ?>
+                <p role="status">Compte créé. Vous pouvez vous connecter.</p>
+            <?php endif; ?>
             <form action="../logique/connexion.php" method="POST">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email_user" placeholder="moukaila@gmail.com" required>
+                    <input type="email" id="email" name="email_user" maxlength="150" autocomplete="email" placeholder="moukaila@gmail.com" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Mot de passe</label>
-                    <input type="password" id="password" name="mdp" placeholder="********" required>
+                    <input type="password" id="password" name="mdp" maxlength="72" autocomplete="current-password" placeholder="********" required>
                 </div>
                 <div class="inscri">
                 <button type="submit"><i class="fas fa-sign-in-alt"></i> Se connecter</button>

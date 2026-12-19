@@ -1,12 +1,13 @@
 <?php
 require_once("../admis/db.php");
-session_start();
+require_once "../include/auth_security.php";
+startAuthSession();
 
+$user_id = $_SESSION['id_user'] ?? null;
 if ($user_id === null) {
     header("Location: ../page/connexion.php?error=connexion");
     exit();
 }
-//$user_id = $_SESSION['id_user'] ?? null;
 
 if (isset($_POST['submit'])) {
     $nom = trim($_POST['nom_user'] ?? '');

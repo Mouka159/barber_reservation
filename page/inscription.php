@@ -1,4 +1,8 @@
 
+<?php
+require_once "../include/auth_security.php";
+startAuthSession();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -24,20 +28,25 @@
             <p>Rejoignez notre univers beauté et prenez rendez-vous facilement.</p>
         </div>
 
-        <?php if (isset($_GET['error']) && $_GET['error'] === 'invalid'): ?>
+        <?php if (isset($_GET['error'])): ?>
             <p class="error-message" role="alert">
-                Veuillez renseigner correctement tous les champs.
+                <?= $_GET['error'] === 'csrf'
+                    ? 'La session du formulaire a expiré. Veuillez réessayer.'
+                    : ($_GET['error'] === 'registration'
+                        ? 'Impossible de créer le compte avec ces informations. Vérifiez les champs ou connectez-vous.'
+                        : 'Veuillez vérifier les informations saisies. Le mot de passe doit contenir au moins 12 caractères.') ?>
             </p>
         <?php endif; ?>
 
         <form action="../logique/inscription.php" method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
 
             <div class="form-group">
                 <label for="username">Nom d'utilisateur</label>
                 <div class="input-box">
                     <i class="fa-regular fa-user"></i>
                     <input type="text" id="username" name="nom_user"
-                           placeholder="Votre nom" required>
+                           maxlength="100" autocomplete="name" placeholder="Votre nom" required>
                 </div>
             </div>
 
@@ -46,7 +55,7 @@
                 <div class="input-box">
                     <i class="fa-regular fa-envelope"></i>
                     <input type="email" id="email" name="email_user"
-                           placeholder="exemple@gmail.com" required>
+                           maxlength="150" autocomplete="email" placeholder="exemple@gmail.com" required>
                 </div>
             </div>
 
@@ -55,7 +64,7 @@
                 <div class="input-box">
                     <i class="fa-solid fa-phone"></i>
                     <input type="tel" id="telephone" name="telephone"
-                           placeholder="Votre numéro de téléphone" required>
+                           maxlength="20" autocomplete="tel" placeholder="Votre numéro de téléphone" required>
                 </div>
             </div>
 
@@ -64,7 +73,8 @@
                 <div class="input-box">
                     <i class="fa-solid fa-lock"></i>
                     <input type="password" id="password" name="mdp"
-                           placeholder="Choisissez un mot de passe" required>
+                           minlength="12" maxlength="72" autocomplete="new-password"
+                           placeholder="12 caractères minimum" required>
                 </div>
             </div>
 
